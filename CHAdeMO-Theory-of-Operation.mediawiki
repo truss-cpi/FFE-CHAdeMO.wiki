@@ -1,0 +1,56 @@
+=Pinout=
+* Pin 1 - Black / GND
+*: "Protective Conductor" (Ground)
+* Pin 2 - Pink / CH+B
+*: Charge Sequence Signal 1
+* Pin 3 - NC / Reserved
+* Pin 4 - Light Blue / CIN H
+*: Vehicle Charge Permission
+* Pin 5 - Orange / DC-
+*: DC Negative
+* Pin 6 - Orange / DC+
+*: DC Positive
+* Pin 7 - Yellow / CNT F
+*: Connector Proximity Detection
+* Pin 8 - Green / CNE H
+*: CAN High
+* Pin 9 - Dark Blue / CNE L
+*: CAN Low
+* Pin 10 - White / S2
+*: Charge Sequence Signal 2
+=Sequence=
+==Start of Charge==
+#On connecting, 12V from the vehicle is detected by the charger on Pin 7
+#:Current flow on Pin 7 may be detected by the vehicle using a transistor or optoisolator, to initiate vehicle-side actions
+#After the charger detects the plug insertion, Pin 2 is pulled to 12V to signal Charge Sequence 1
+#Once Charge Sequence 1 is signaled, the vehicle will transmit the battery parameters to the charger
+#*Minimum Charge Current
+#*Minimum Battery Voltage
+#*Maximum Battery Voltage
+#*Charge Rate Constant Value
+#*Maximum Charging Time (10 sec interval)
+#*Maximum Charging Time (1 min interval)
+#*Estimated Charging Time
+#*Total Battery Capacity
+#*CHAdeMO Protocol Version
+#*Identifier
+#*Target Battery Voltage
+#*Charging Current Request
+#*Fault Flag
+#*Status Flag
+#*State of Charge
+#:And the charger will transmit the charger parameters
+#*Available Output Voltage
+#*Available Output Current
+#*Threshold Voltage
+#*CHAdeMO Protocol Version
+#*Present Voltage
+#*Present Charging Current
+#*State / Faults Flag
+#*Remaining Charging Time (10 sec interval)
+#*Remaining Charging Time (1 min interval)
+#Once the charger parameters are validated, the vehicle grounds Pin 4 to indicate charge permission
+#Once vehicle charge permission is given, the charger verifies the contactors are open (<10 volts potential)
+#:And the impedance between HV positive and HV negative is measured to ensure the insulation is not compromised
+#Once the insulation test is successfully completed, the charger grounds Pin 10, signalling Charge Sequence 2
+#:The charger confirms the contactors have closed (>50 Volts measured) and current output is ramped up
